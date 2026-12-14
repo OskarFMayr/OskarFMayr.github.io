@@ -1,0 +1,601 @@
+/* =========================================================================
+   Terminal-style personal site — styles.
+
+   Themes are driven by CSS custom properties: :root holds the default
+   (dark) theme, and each html[data-theme="<id>"] block overrides ALL of
+   them. The attribute sits on <html> so <head> can set it before first
+   paint; unknown ids match nothing and fall back to :root. The theme list
+   (labels, swatches) lives in THEMES in script.js — keep the two in sync.
+   --desk / --desk-2 are the backdrop around the terminal (and a low-contrast
+   detail colour on it); --vignette(-from) tune the CRT corner shading.
+   The CRT overlay is a single fixed pseudo-element gated on `body.crt`;
+   remove the class on <body> (or run `crt` in the shell) to disable.
+   ========================================================================= */
+
+/* Self-hosted font (no third-party requests). Subset + renamed build of
+   0xProto Nerd Font Mono, SIL OFL 1.1 — see fonts/NOTICE.txt. URLs resolve
+   relative to this stylesheet, so pages in subfolders work too. */
+@font-face {
+    font-family: '0xProto Mono Web';
+    src: url('fonts/0xProtoMonoWeb-Regular.woff2') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: '0xProto Mono Web';
+    src: url('fonts/0xProtoMonoWeb-Bold.woff2') format('woff2');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Dark theme (default) */
+    --bg:        #0d1117;
+    --fg:        #d6dadd;
+    --muted:     #8b949e;
+    --accent:    #4ade80;   /* green prompt prefix + cursor */
+    --echo:      #e8eaed;   /* user-typed command echo */
+    --error:     #ff7b72;
+    --selection: #264f78;
+    --scanline:  rgba(255, 255, 255, 0.045);
+    --dir:       #58a6ff;   /* directories in ls / tree */
+    --desk:      #05070b;   /* page backdrop around the terminal */
+    --desk-2:    #1a3049;   /* aeronautical-chart lines on the desk (~1.5:1) */
+    --vignette:  rgba(0, 0, 0, 0.25);
+    --vignette-from: 55%;
+    color-scheme: dark;
+
+    --font-mono: '0xProto Mono Web', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="light"] {   /* warm paper, dark ink */
+    color-scheme: light;
+    --bg:         #f6f5ee;
+    --fg:         #1f2328;
+    --muted:      #59636e;
+    --accent:     #1a7f37;
+    --echo:       #0a0a0a;
+    --error:      #cf222e;
+    --selection:  #c8e1ff;
+    --scanline:   rgba(0, 0, 0, 0.035);
+    --dir:        #0969da;
+    --desk:       #e9e7dc;
+    --desk-2:     #abc4db;
+    --vignette:   rgba(0, 0, 0, 0.06);
+    --vignette-from: 60%;
+}
+
+html[data-theme="molten"] {   /* warm high-contrast, Monokai-inspired */
+    color-scheme: dark;
+    --bg:         #26241f;
+    --fg:         #f4f1e6;
+    --muted:      #a39e88;
+    --accent:     #aee03c;
+    --echo:       #fdfaf0;
+    --error:      #ff4f88;
+    --selection:  #4a4636;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #6fd4ea;
+    --desk:       #1a1915;
+    --desk-2:     #3a3833;
+}
+
+html[data-theme="onyx"] {   /* cool, balanced slate, Atom One Dark-inspired */
+    color-scheme: dark;
+    --bg:         #272b33;
+    --fg:         #b6bdc9;
+    --muted:      #8d94a1;
+    --accent:     #9ec77f;
+    --echo:       #e0e4eb;
+    --error:      #ec7a83;
+    --selection:  #3c4351;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #6bb5f2;
+    --desk:       #1d2026;
+    --desk-2:     #2d3f50;
+}
+
+html[data-theme="porcelain"] {   /* clean soft-gray light, Atom One Light-inspired */
+    color-scheme: light;
+    --bg:         #f9f9f7;
+    --fg:         #393b44;
+    --muted:      #64666f;
+    --accent:     #2f7d2e;
+    --echo:       #16171b;
+    --error:      #c23a2a;
+    --selection:  #d3ddf3;
+    --scanline:   rgba(0, 0, 0, 0.035);
+    --dir:        #2f62d1;
+    --desk:       #e9e9e5;
+    --desk-2:     #b5c3df;
+    --vignette:   rgba(0, 0, 0, 0.06);
+    --vignette-from: 60%;
+}
+
+html[data-theme="nocturne"] {   /* purple-tinted vampire night, Dracula-inspired */
+    color-scheme: dark;
+    --bg:         #292a37;
+    --fg:         #f3f2ec;
+    --muted:      #959fcc;
+    --accent:     #5ef085;
+    --echo:       #fdfcf8;
+    --error:      #ff6b6b;
+    --selection:  #45475d;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #c59ff8;
+    --desk:       #1d1e28;
+    --desk-2:     #403954;
+}
+
+html[data-theme="harvest"] {   /* earthy retro browns, Gruvbox-inspired */
+    color-scheme: dark;
+    --bg:         #2a2723;
+    --fg:         #e8d8b2;
+    --muted:      #a69784;
+    --accent:     #bdbf35;
+    --echo:       #f6ead0;
+    --error:      #fa6248;
+    --selection:  #4b443a;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #8bb0a0;
+    --desk:       #1e1c19;
+    --desk-2:     #3e3a31;
+}
+
+html[data-theme="lagoon"] {   /* low-glare deep teal, Solarized-dark-inspired */
+    color-scheme: dark;
+    --bg:         #032b35;
+    --fg:         #a3b2b3;
+    --muted:      #8a9c9f;
+    --accent:     #97ab12;
+    --echo:       #eee8d6;
+    --error:      #f2625a;
+    --selection:  #0e4552;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #4fa2e3;
+    --desk:       #011e26;
+    --desk-2:     #143e53;
+}
+
+html[data-theme="fjord"] {   /* frosty arctic blues, Nord-inspired */
+    color-scheme: dark;
+    --bg:         #2d333f;
+    --fg:         #d6dce7;
+    --muted:      #9ba5b9;
+    --accent:     #a8c493;
+    --echo:       #eef1f6;
+    --error:      #e0848c;
+    --selection:  #444d60;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #8cc3d4;
+    --desk:       #232832;
+    --desk-2:     #374551;
+}
+
+html[data-theme="skyline"] {   /* city-lights indigo, Tokyo Night-inspired */
+    color-scheme: dark;
+    --bg:         #1b1c28;
+    --fg:         #c3ccf2;
+    --muted:      #8890b8;
+    --accent:     #a2d070;
+    --echo:       #e4e8fb;
+    --error:      #f77d93;
+    --selection:  #30364f;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #82a8f6;
+    --desk:       #12131c;
+    --desk-2:     #2b354d;
+}
+
+html[data-theme="cockpit"] {   /* amber avionics on a night-flight panel (original) */
+    color-scheme: dark;
+    --bg:         #14100a;
+    --fg:         #efb460;
+    --muted:      #ad8a5a;
+    --accent:     #ffc95e;
+    --echo:       #ffe3b0;
+    --error:      #ff6e52;
+    --selection:  #3f2e14;
+    --scanline:   rgba(255, 190, 90, 0.04);
+    --dir:        #74d4c8;
+    --desk:       #080603;
+    --desk-2:     #41311a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    /* Bottom padding so the active prompt never sits flush with the viewport
+       edge or hides behind the fixed legal footer (44px + safe area). */
+    padding: 1rem 1.25rem calc(4rem + 44px + env(safe-area-inset-bottom, 0px));
+    /* The whole page scrolls — closer to a real shell than an anchored input. */
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--selection);
+    color: var(--fg);
+}
+
+#screen {
+    max-width: 100ch;       /* keep lines from running edge-to-edge on huge screens */
+    margin: 0 auto;
+}
+
+/* ----- scrollback lines -------------------------------------------------- */
+
+.line {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.line.accent { color: var(--accent); }
+.line.error  { color: var(--error); }
+.line.muted  { color: var(--muted); }
+
+/* Pieces inside mixed-colour lines (ls, tree, ...). */
+.line .dir     { color: var(--dir); font-weight: 500; }
+.line .symlink { color: var(--accent); }
+.line .dotfile,
+.line .muted   { color: var(--muted); }
+.line a        { color: var(--accent); text-underline-offset: 3px; }
+
+/* An empty line ('' printed) is still one line tall, like a real terminal. */
+.line:empty { min-height: 1.55em; min-height: 1lh; }
+
+/* fastfetch / neofetch block: logo column + info column. Too narrow for
+   both side by side → the info wraps below the logo, one blank line apart. */
+.ff {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 3ch;
+    row-gap: 1lh;
+}
+/* Tight line-height so the half/quarter-block rows touch (1.55 left them
+   tall and gappy); 1.15 rather than 1 keeps the registration row legible. */
+.ff-logo {
+    flex: none;
+    margin: 0;
+    padding-top: var(--ff-logo-offset, 0.6em);
+    font: inherit;
+    line-height: 1.15;
+    white-space: pre;
+    color: var(--accent);
+}
+.ff-info { flex: 1 1 34ch; min-width: 0; }
+.line .ff-title { color: var(--accent); font-weight: 600; }
+.line .ff-sep   { color: var(--muted); }
+.line .ff-label { color: var(--dir); font-weight: 600; }
+/* Palette strip: one block per theme colour. */
+.line .ff-c1 { color: var(--error); }
+.line .ff-c2 { color: var(--accent); }
+.line .ff-c3 { color: var(--dir); }
+/* Selection is near-invisible as text colour in light themes, so nudge it
+   towards --dir to keep the block visible on every theme's --bg. */
+.line .ff-c4 { color: var(--selection); color: color-mix(in srgb, var(--selection) 70%, var(--dir)); }
+.line .ff-c5 { color: var(--muted); }
+.line .ff-c6 { color: var(--fg); }
+
+/* The "echoed" command line in scrollback — same look as the live prompt. */
+.line.echo .prompt-prefix { color: var(--accent); font-weight: 500; }
+.line.echo               { color: var(--echo); }
+
+/* ----- live prompt + input ---------------------------------------------- */
+
+#prompt-line {
+    display: flex;
+    align-items: baseline;
+    /* No wrapping: a long command scrolls inside the input instead. */
+    flex-wrap: nowrap;
+}
+
+#prompt-prefix {
+    color: var(--accent);
+    font-weight: 500;
+    /* Whitespace-sensitive: the prefix already includes its trailing space. */
+    white-space: pre;
+    flex-shrink: 0;
+}
+
+/* Wrap so the cursor can be positioned absolutely relative to the input. */
+#input-wrap {
+    position: relative;
+    display: inline-block;
+    /* Shrinks to the space left after the prompt; JS offsets the cursor
+       by the input's scrollLeft when the text overflows. */
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#input {
+    /* Reset native chrome so the input visually merges with the page. */
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    margin: 0;
+    color: var(--echo);
+    font: inherit;
+    display: block;
+    /* Hide the native blinking caret — we render our own block cursor. */
+    caret-color: transparent;
+    /* Width is sized to (value.length + 1) ch in JS so there's always 1ch
+       of room past the last character for the trailing cursor block. */
+    width: 1ch;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Block cursor — absolutely positioned at `selectionStart * 1ch` so it
+   tracks the real caret as the user moves left/right or clicks. The
+   mix-blend-mode keeps the character beneath visible (terminal-style
+   inverse-video block). */
+#cursor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1ch;
+    background: var(--accent);
+    pointer-events: none;
+    mix-blend-mode: difference;
+    animation: blink 1.05s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cursor { animation: none; }
+}
+
+/* When focus leaves the page, render the cursor as a hollow outline so the
+   visitor can tell the shell isn't capturing keystrokes. */
+body:not(:focus-within) #cursor {
+    mix-blend-mode: normal;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--accent);
+    animation: none;
+}
+
+/* ----- reconnect banner (after `exit`) ---------------------------------- */
+
+#reconnect {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.hidden { display: none !important; }
+
+/* ----- CRT scanline overlay --------------------------------------------- */
+/* Toggle by removing/adding the `crt` class on <body>, or via the `crt`
+   command. Kept low-opacity and behind nothing interactive. */
+body.crt::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 2px,
+            var(--scanline) 2px,
+            var(--scanline) 3px
+        );
+}
+
+/* A faint vignette to soften the corners — also gated on .crt so removing
+   the class disables the whole effect in one move. */
+body.crt::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    /* Light themes set a softer --vignette / later --vignette-from. */
+    background: radial-gradient(
+        ellipse at center,
+        transparent var(--vignette-from),
+        var(--vignette) 100%
+    );
+}
+
+/* ----- legal footer ----------------------------------------------------- */
+/* Always visible (§ 25 MedienG: "ständig leicht und unmittelbar auffindbar").
+   Small muted text, but each link is a >= 44px tall touch target. */
+#legal-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.75rem env(safe-area-inset-bottom, 0px);
+    background: var(--bg);
+    border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+}
+
+#legal-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+#legal-footer a:hover,
+#legal-footer a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#legal-footer a:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -6px;
+}
+
+/* ----- small screens ---------------------------------------------------- */
+
+@media (max-width: 480px) {
+    body { font-size: 13px; padding: 0.75rem 0.85rem calc(3rem + 44px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* iOS zooms into any focused input under 16px; keep the prompt at 16px on
+   touch devices so tapping it doesn't zoom the page. */
+@media (pointer: coarse) {
+    #prompt-line { font-size: 16px; }
+}
+
+/* ----- desktop window + chart backdrop (>= 700px) ----------------------- */
+/* On wide screens the terminal becomes a window (rounded, sticky title bar,
+   soft shadow) sitting on a "desk": a faint aeronautical chart around Graz
+   (lat/long graticule, LOWG compass rose, airway to waypoint OSKAR) drawn in
+   --desk-2 on --desk. Every 150s an aircraft flies the airway. Below 700px
+   none of this exists: the terminal stays full-bleed. Only theme variables
+   are used, except the aircraft's red/green/white lights (aviation colours). */
+
+#titlebar, #desk { display: none; }
+
+@media (min-width: 700px) {
+    html { background: var(--desk); }
+    /* Transparent so the z-index:-1 #desk isn't painted over by body. */
+    body { background: transparent; }
+    body { padding: 2.5rem 2rem calc(2.5rem + 44px + env(safe-area-inset-bottom, 0px)); }
+
+    #screen {
+        position: relative;
+        max-width: calc(100ch + 3rem);
+        min-height: calc(100vh - 5rem - 44px);
+        padding: 0 1.5rem 1.25rem;
+        background: var(--bg);
+        border: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+        border-radius: 10px;
+        box-shadow:
+            0 1px 2px color-mix(in srgb, var(--desk) 60%, #000 40%),
+            0 18px 50px -12px color-mix(in srgb, var(--desk) 30%, #000 70%);
+    }
+
+    #titlebar {
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        height: 2.25rem;
+        margin: 0 -1.5rem 0.9rem;
+        padding: 0 0.9rem;
+        background: color-mix(in srgb, var(--bg) 88%, var(--fg));
+        border-bottom: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+        border-radius: 10px 10px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        user-select: none;
+    }
+    #titlebar .dots { display: flex; gap: 7px; }
+    #titlebar .dots i {
+        width: 11px; height: 11px; border-radius: 50%;
+        background: color-mix(in srgb, var(--muted) 45%, transparent);
+    }
+    /* Colour only on hover: calm by default, playful on inspection. */
+    #titlebar:hover .dots i:nth-child(1) { background: var(--error); }
+    #titlebar:hover .dots i:nth-child(2) { background: var(--dir); }
+    #titlebar:hover .dots i:nth-child(3) { background: var(--accent); }
+    #titlebar .title {
+        position: absolute; left: 0; right: 0;
+        text-align: center; pointer-events: none;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding: 0 5rem;
+    }
+    body:not(:focus-within) #titlebar .title { opacity: 0.6; }
+
+    /* Footer sits on the desk like a taskbar. */
+    #legal-footer { background: color-mix(in srgb, var(--desk) 92%, var(--fg)); }
+
+    /* Backdrop layer: fixed, behind everything, never clickable. */
+    #desk {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+        color: var(--desk-2);
+    }
+    #desk .chart { display: block; font-family: var(--font-mono); }
+    #desk text { fill: currentColor; font-size: 11px; letter-spacing: 0.04em; }
+    #desk text.sm { font-size: 9px; }
+    #desk .deg text { font-size: 12px; font-weight: 600; }
+    #desk .awy { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 10 6; }
+
+    /* Aircraft: .plane travels along the airway line (9%,70%) -> (89%,24%),
+       extended past both screen edges; .craft holds the matching heading. */
+    #desk .plane {
+        position: absolute;
+        left: -14px; top: -14px;            /* centre the 28px craft on the path */
+        opacity: 0;
+        will-change: transform;
+        animation: fly 150s linear 3s infinite;
+    }
+    #desk .craft {
+        position: relative;
+        width: 28px; height: 28px;
+        rotate: -21deg;                     /* fallback: 16:10-ish screens */
+        rotate: atan2(-46vh, 80vw);         /* exact airway heading */
+    }
+    #desk .craft svg {
+        display: block;
+        fill: color-mix(in srgb, var(--desk-2) 40%, var(--muted));
+        opacity: 0.75;
+    }
+    #desk .craft i {
+        position: absolute;
+        width: 3px; height: 3px; border-radius: 50%;
+    }
+    #desk .port   { left: 7.5px;  top: 0;      background: #ff3b30; box-shadow: 0 0 5px 1px #ff3b30; }
+    #desk .stbd   { left: 7.5px;  top: 25px;   background: #30d158; box-shadow: 0 0 5px 1px #30d158; }
+    #desk .beacon { left: 15px;   top: 12.5px; background: #ff3b30; box-shadow: 0 0 6px 2px #ff3b30;
+                    animation: beacon 1.6s steps(1) infinite; }
+    #desk .strobe { left: 0;      top: 12.5px; background: #fff;    box-shadow: 0 0 7px 2px #fff;
+                    animation: strobe 1.3s steps(1) infinite; }
+    @keyframes fly {
+        0%   { opacity: 1; transform: translate(-7vw, 79.2vh); }
+        45%  { opacity: 1; transform: translate(105vw, 14.8vh); }
+        45.1%, 100% { opacity: 0; transform: translate(105vw, 14.8vh); }
+    }
+    @keyframes beacon { 0% { opacity: 1; } 15% { opacity: 0; } }
+    @keyframes strobe { 0% { opacity: 1; } 6% { opacity: 0; } 14% { opacity: 1; } 20% { opacity: 0; } }
+
+    /* Pause while the tab is hidden (class set by script.js). */
+    html.tab-hidden #desk * { animation-play-state: paused; }
+}
+@media (min-width: 700px) and (prefers-reduced-motion: reduce) {
+    #desk .plane { display: none; }
+}

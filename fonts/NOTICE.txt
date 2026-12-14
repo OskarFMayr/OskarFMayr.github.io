@@ -1,0 +1,16 @@
+0xProto Mono Web (0xProtoMonoWeb-Regular.woff2, 0xProtoMonoWeb-Bold.woff2)
+
+Modified Version of "0xProto Nerd Font Mono" 2.502 (Nerd Fonts v3.5.1 release
+asset 0xProto.tar.xz, https://github.com/ryanoasis/nerd-fonts), which is based
+on 0xProto by the 0xType Project Authors (https://github.com/0xType/0xProto).
+Licensed under the SIL Open Font License 1.1, see LICENSE-0xProto.txt.
+
+Changes: subset to Basic Latin, Latin-1, General Punctuation, Arrows,
+Box Drawing and Block Elements (no Nerd Font icon glyphs are included);
+hinting removed; converted to WOFF2; renamed to "0xProto Mono Web".
+The arrow glyphs U+2190-U+2195 were taken from JetBrains Mono,
+Copyright 2020 The JetBrains Mono Project Authors
+(https://github.com/JetBrains/JetBrainsMono), SIL OFL 1.1,
+see LICENSE-JetBrainsMono.txt.
+
+This combined font is distributed under the SIL Open Font License 1.1.

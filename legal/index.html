@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  Offenlegung (§ 25 MedienG) + Datenschutzerklärung — static, works without JS.
+
+  KEEP IN SYNC: this page is a hand-written duplicate of the LEGAL object in
+  ../script.js (commands `impressum` / `datenschutz`). If you change the text
+  here, change it there too, and vice versa.
+
+  WOHNORT: Graz (municipality only, no street address). If it changes,
+  update it here AND CONFIG.wohnort in ../script.js.
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Impressum &amp; Datenschutz — Oskar F. Mayr</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Page-specific: no fixed footer here, so normal bottom padding. */
+        body { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
+        main { max-width: 80ch; margin: 0 auto; }
+        .prompt { color: var(--accent); font-weight: 500; }
+        .cmd { color: var(--echo); }
+        h2, h3 { font-size: inherit; margin: 1.5em 0 0.25em; }
+        h2 { color: var(--accent); border-top: 1px dashed var(--muted); padding-top: 1.25em; }
+        h3 { color: var(--dir); font-weight: 500; }
+        p, dl { margin: 0.25em 0; }
+        .note { color: var(--muted); border-left: 2px solid var(--muted); padding-left: 1ch; }
+        dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 2ch; }
+        dt { color: var(--muted); }
+        dd { margin: 0; }
+        ul { margin: 0.25em 0; padding-left: 2ch; }
+        a { color: var(--accent); text-underline-offset: 3px; }
+        .back { display: inline-block; min-height: 44px; line-height: 44px; }
+    </style>
+</head>
+<body>
+<main>
+    <p><a class="back" href="../">← zurück / back to oskarmayr.com</a></p>
+
+    <p><span class="prompt">visitor@oskarmayr:~$ </span><span class="cmd">cat impressum.txt datenschutz.txt</span></p>
+
+    <p class="note" lang="en">This page is in German because Austrian law requires it.
+        Summary: this is the personal website of Oskar F. Mayr. It sets no cookies and
+        uses no tracking. It is hosted on GitHub Pages, and GitHub logs visitor IP
+        addresses for security. Your theme setting stays in your browser.</p>
+
+    <section id="offenlegung">
+        <h2>Offenlegung gem. § 25 MedienG</h2>
+        <dl>
+            <dt>Medieninhaber</dt><dd>Oskar F. Mayr</dd>
+            <dt>Wohnort</dt><dd>Graz</dd>
+            <dt>Kontakt</dt><dd><a href="mailto:osk@rmayr.com">osk@rmayr.com</a></dd>
+            <dt>Zweck</dt><dd>Persönliche Website zur Selbstdarstellung.</dd>
+        </dl>
+    </section>
+
+    <section id="datenschutz">
+        <h2>Datenschutzerklärung</h2>
+
+        <h3>Verantwortlicher</h3>
+        <p>Oskar F. Mayr, <a href="mailto:osk@rmayr.com">osk@rmayr.com</a></p>
+
+        <h3>Hosting</h3>
+        <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., USA).
+            GitHub verarbeitet beim Aufruf technisch notwendige Daten, insbesondere die
+            IP-Adresse, und speichert diese zu Sicherheitszwecken in Logs.
+            Rechtsgrundlage: Art 6 Abs 1 lit f DSGVO (berechtigtes Interesse an einem
+            sicheren und stabilen Betrieb). Die Übermittlung in die USA erfolgt auf
+            Grundlage des EU-US Data Privacy Framework, unter dem GitHub zertifiziert ist.</p>
+
+        <h3>Cookies, Tracking, externe Inhalte</h3>
+        <p>Diese Website verwendet keine Cookies, kein Tracking, keine Analyse-Tools und
+            bindet keine Inhalte Dritter ein. Die Schriftart wird von dieser Website selbst
+            ausgeliefert; es besteht keine Verbindung zu Google.</p>
+
+        <h3>Lokale Einstellungen</h3>
+        <p>Das gewählte Farbschema und die CRT-Einstellung werden ausschließlich im Browser
+            der Besucherin bzw. des Besuchers gespeichert (localStorage) und niemals
+            übertragen. Dies ist technisch erforderlich, um die eigene Einstellung zu merken.</p>
+
+        <h3>Kontakt per E-Mail</h3>
+        <p>Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Daten ausschließlich zur
+            Beantwortung Ihrer Anfrage.</p>
+
+        <h3>Ihre Rechte</h3>
+        <p>Sie haben das Recht auf</p>
+        <ul>
+            <li>Auskunft,</li>
+            <li>Berichtigung,</li>
+            <li>Löschung,</li>
+            <li>Einschränkung der Verarbeitung,</li>
+            <li>Datenübertragbarkeit und</li>
+            <li>Widerspruch.</li>
+        </ul>
+        <p>Wenden Sie sich dazu an <a href="mailto:osk@rmayr.com">osk@rmayr.com</a>.
+            Sie haben außerdem das Recht, sich bei der Österreichischen Datenschutzbehörde
+            zu beschweren (<a href="https://www.dsb.gv.at/">dsb.gv.at</a>).</p>
+
+        <p class="note">Stand: Dezember 2026</p>
+    </section>
+
+    <p><a class="back" href="../">← zurück / back to oskarmayr.com</a></p>
+</main>
+</body>
+</html>
