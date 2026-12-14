@@ -19,7 +19,7 @@
          keep in sync with THEMES in script.js. -->
     <script>(function(){var K={dark:['dark','molten','onyx','nocturne','harvest','lagoon','fjord','skyline','cockpit'],light:['light','porcelain']},h=document.documentElement,t=null,k='';try{t=localStorage.getItem('term-theme')}catch(e){}k=K.dark.indexOf(t)>=0?'dark':K.light.indexOf(t)>=0?'light':'';if(!k){try{k=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){k='dark'}t=K[k][Math.floor(Math.random()*K[k].length)]}h.setAttribute('data-theme',t);h.setAttribute('data-theme-kind',k)})()</script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261214b">
 </head>
 <!--
   The `crt` class enables the subtle scanline overlay. Remove it (or run the
@@ -104,6 +104,6 @@
         <a href="legal/#datenschutz" data-cmd="datenschutz" lang="de">datenschutz</a>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261214b"></script>
 </body>
 </html>
