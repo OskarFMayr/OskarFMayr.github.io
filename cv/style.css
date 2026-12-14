@@ -1,167 +1,485 @@
+/* =========================================================================
+   CV page — styled like the terminal on the main page.
+
+   Plain document: works without JS and prints to A4 (see @media print).
+   Fonts are the main site's self-hosted files in ../fonts/ (not copied).
+
+   KEEP IN SYNC: the theme blocks below (:root + html[data-theme=…]) are a
+   COPY of the ones in ../style.css. When a theme is added, removed or
+   recoloured there, copy the change here too. Theme ids must also match
+   the K={dark:[…],light:[…]} list in the <head> script of cv/index.html
+   (and of ../index.html, and THEMES in ../script.js).
+   ========================================================================= */
+
+@font-face {
+    font-family: '0xProto Mono Web';
+    src: url('../fonts/0xProtoMonoWeb-Regular.woff2') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: '0xProto Mono Web';
+    src: url('../fonts/0xProtoMonoWeb-Bold.woff2') format('woff2');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ----- themes: copied from ../style.css (keep in sync) ------------------- */
 :root {
-  --bg: #fafaf7;
-  --text: #1a1a1a;
-  --muted: #6b6b6b;
-  --accent: #2c5282;
-  --border: #e5e5e0;
-  --max-width: 640px;
+    /* Dark theme (default) */
+    --bg:        #0d1117;
+    --fg:        #d6dadd;
+    --muted:     #8b949e;
+    --accent:    #4ade80;   /* green prompt prefix + cursor */
+    --echo:      #e8eaed;   /* user-typed command echo */
+    --error:     #ff7b72;
+    --selection: #264f78;
+    --scanline:  rgba(255, 255, 255, 0.045);
+    --dir:       #58a6ff;   /* directories in ls / tree */
+    --desk:      #05070b;   /* page backdrop around the terminal */
+    --desk-2:    #1a3049;   /* aeronautical-chart lines on the desk (~1.5:1) */
+    --vignette:  rgba(0, 0, 0, 0.25);
+    --vignette-from: 55%;
+    color-scheme: dark;
+
+    --font-mono: '0xProto Mono Web', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
- 
-html.dark {
-  --bg: #181818;
-  --text: #e8e8e3;
-  --muted: #999;
-  --accent: #7eb6e6;
-  --border: #2a2a2a;
+
+html[data-theme="light"] {   /* warm paper, dark ink */
+    color-scheme: light;
+    --bg:         #f6f5ee;
+    --fg:         #1f2328;
+    --muted:      #59636e;
+    --accent:     #1a7f37;
+    --echo:       #0a0a0a;
+    --error:      #cf222e;
+    --selection:  #c8e1ff;
+    --scanline:   rgba(0, 0, 0, 0.035);
+    --dir:        #0969da;
+    --desk:       #e9e7dc;
+    --desk-2:     #abc4db;
+    --vignette:   rgba(0, 0, 0, 0.06);
+    --vignette-from: 60%;
 }
- 
-* {
-  box-sizing: border-box;
+
+html[data-theme="molten"] {   /* warm high-contrast, Monokai-inspired */
+    color-scheme: dark;
+    --bg:         #26241f;
+    --fg:         #f4f1e6;
+    --muted:      #a39e88;
+    --accent:     #aee03c;
+    --echo:       #fdfaf0;
+    --error:      #ff4f88;
+    --selection:  #4a4636;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #6fd4ea;
+    --desk:       #1a1915;
+    --desk-2:     #3a3833;
 }
- 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+html[data-theme="onyx"] {   /* cool, balanced slate, Atom One Dark-inspired */
+    color-scheme: dark;
+    --bg:         #272b33;
+    --fg:         #b6bdc9;
+    --muted:      #8d94a1;
+    --accent:     #9ec77f;
+    --echo:       #e0e4eb;
+    --error:      #ec7a83;
+    --selection:  #3c4351;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #6bb5f2;
+    --desk:       #1d2026;
+    --desk-2:     #2d3f50;
 }
- 
+
+html[data-theme="porcelain"] {   /* clean soft-gray light, Atom One Light-inspired */
+    color-scheme: light;
+    --bg:         #f9f9f7;
+    --fg:         #393b44;
+    --muted:      #64666f;
+    --accent:     #2f7d2e;
+    --echo:       #16171b;
+    --error:      #c23a2a;
+    --selection:  #d3ddf3;
+    --scanline:   rgba(0, 0, 0, 0.035);
+    --dir:        #2f62d1;
+    --desk:       #e9e9e5;
+    --desk-2:     #b5c3df;
+    --vignette:   rgba(0, 0, 0, 0.06);
+    --vignette-from: 60%;
+}
+
+html[data-theme="nocturne"] {   /* purple-tinted vampire night, Dracula-inspired */
+    color-scheme: dark;
+    --bg:         #292a37;
+    --fg:         #f3f2ec;
+    --muted:      #959fcc;
+    --accent:     #5ef085;
+    --echo:       #fdfcf8;
+    --error:      #ff6b6b;
+    --selection:  #45475d;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #c59ff8;
+    --desk:       #1d1e28;
+    --desk-2:     #403954;
+}
+
+html[data-theme="harvest"] {   /* earthy retro browns, Gruvbox-inspired */
+    color-scheme: dark;
+    --bg:         #2a2723;
+    --fg:         #e8d8b2;
+    --muted:      #a69784;
+    --accent:     #bdbf35;
+    --echo:       #f6ead0;
+    --error:      #fa6248;
+    --selection:  #4b443a;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #8bb0a0;
+    --desk:       #1e1c19;
+    --desk-2:     #3e3a31;
+}
+
+html[data-theme="lagoon"] {   /* low-glare deep teal, Solarized-dark-inspired */
+    color-scheme: dark;
+    --bg:         #032b35;
+    --fg:         #a3b2b3;
+    --muted:      #8a9c9f;
+    --accent:     #97ab12;
+    --echo:       #eee8d6;
+    --error:      #f2625a;
+    --selection:  #0e4552;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #4fa2e3;
+    --desk:       #011e26;
+    --desk-2:     #143e53;
+}
+
+html[data-theme="fjord"] {   /* frosty arctic blues, Nord-inspired */
+    color-scheme: dark;
+    --bg:         #2d333f;
+    --fg:         #d6dce7;
+    --muted:      #9ba5b9;
+    --accent:     #a8c493;
+    --echo:       #eef1f6;
+    --error:      #e0848c;
+    --selection:  #444d60;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #8cc3d4;
+    --desk:       #232832;
+    --desk-2:     #374551;
+}
+
+html[data-theme="skyline"] {   /* city-lights indigo, Tokyo Night-inspired */
+    color-scheme: dark;
+    --bg:         #1b1c28;
+    --fg:         #c3ccf2;
+    --muted:      #8890b8;
+    --accent:     #a2d070;
+    --echo:       #e4e8fb;
+    --error:      #f77d93;
+    --selection:  #30364f;
+    --scanline:   rgba(255, 255, 255, 0.04);
+    --dir:        #82a8f6;
+    --desk:       #12131c;
+    --desk-2:     #2b354d;
+}
+
+html[data-theme="cockpit"] {   /* amber avionics on a night-flight panel (original) */
+    color-scheme: dark;
+    --bg:         #14100a;
+    --fg:         #efb460;
+    --muted:      #ad8a5a;
+    --accent:     #ffc95e;
+    --echo:       #ffe3b0;
+    --error:      #ff6e52;
+    --selection:  #3f2e14;
+    --scanline:   rgba(255, 190, 90, 0.04);
+    --dir:        #74d4c8;
+    --desk:       #080603;
+    --desk-2:     #41311a;
+}
+/* ----- end of copied theme blocks --------------------------------------- */
+
+/* Without JS no data-theme is set: follow the system's light preference
+   with the default light theme (same values as html[data-theme="light"]). */
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        color-scheme: light;
+        --bg:     #f6f5ee;
+        --fg:     #1f2328;
+        --muted:  #59636e;
+        --accent: #1a7f37;
+        --echo:   #0a0a0a;
+        --error:  #cf222e;
+        --selection: #c8e1ff;
+        --dir:    #0969da;
+        --desk:   #e9e7dc;
+        --desk-2: #abc4db;
+    }
+}
+
+/* ----- base -------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  margin: 0;
-  padding: 3rem 1.25rem;
-  font-size: 1.0625rem;
-}
- 
-main {
-  max-width: var(--max-width);
-  margin: 0 auto;
-}
- 
-header {
-  margin-bottom: 3rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
-  position: relative;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    /* Room at the bottom for the fixed legal footer (44px + safe area). */
+    padding: 1rem 1.25rem calc(2.5rem + 44px + env(safe-area-inset-bottom, 0px));
 }
 
-.theme-toggle {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 0.35rem;
-  line-height: 0;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
+::selection { background: var(--selection); color: var(--fg); }
 
-.theme-toggle svg {
-  display: block;
-}
-
-.theme-toggle:hover {
-  color: var(--text);
-  border-color: var(--muted);
-}
- 
-h1 {
-  font-size: 1.85rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.02em;
-}
- 
-.tagline {
-  color: var(--muted);
-  margin: 0;
-  font-size: 1rem;
-}
- 
-section {
-  margin-bottom: 2.5rem;
-}
- 
-h2 {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin: 0 0 0.75rem;
-}
- 
-p {
-  margin: 0 0 1rem;
-}
- 
 a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.15s ease;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    text-underline-offset: 3px;
 }
- 
-a:hover {
-  border-bottom-color: var(--accent);
-}
- 
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
- 
-.experience li {
-  margin-bottom: 1.25rem;
+a:hover, a:focus-visible { text-decoration-color: currentColor; }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.win {
+    max-width: 80ch;
+    margin: 0 auto;
 }
 
-.experience li p {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+.titlebar { display: none; }
+
+/* "← cd ~" back to the terminal; a 44px tall touch target. */
+.back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* Fake shell line above the document. */
+.shell { margin: 0.25rem 0 1.5rem; overflow-wrap: anywhere; }
+.shell .prompt { color: var(--accent); font-weight: 500; }
+.shell .cmd    { color: var(--echo); }
+
+/* ----- document ---------------------------------------------------------- */
+
+header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
 }
 
-.skills .meta {
-  margin-left: 0;
+h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--echo);
 }
- 
-.meta {
-  display: inline-block;
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-left: 0.5rem;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
+
+.tagline { margin: 0; color: var(--muted); }
+
+section { margin-bottom: 1.9rem; }
+
+/* Section titles look like markdown headings printed by `cat`. */
+h2 {
+    margin: 0 0 0.75rem;
+    font-size: inherit;
+    font-weight: 700;
+    color: var(--accent);
 }
- 
-.links li {
-  display: inline-block;
-  margin-right: 1rem;
+h2 .hash { color: var(--muted); font-weight: 400; }
+
+p { margin: 0 0 0.75rem; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+.entries li {
+    position: relative;
+    padding-left: 2ch;
+    margin-bottom: 0.9rem;
 }
- 
-footer {
-  max-width: var(--max-width);
-  margin: 4rem auto 0;
-  padding: 1.5rem 1.25rem 0;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.85rem;
+.entries li::before {
+    content: '-';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
 }
- 
-footer p {
-  margin: 0;
+.entries .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 2ch;
 }
- 
+.entries strong { color: var(--echo); font-weight: 600; }
+.entries .date  { color: var(--dir); white-space: nowrap; }
+.entries .org   { margin: 0.1rem 0 0; color: var(--muted); }
+
+/* Skill tags: subtle outlined chips on the page background. */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.chips li {
+    padding: 0.05rem 0.7ch;
+    border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+    border-radius: 4px;
+    color: var(--fg);
+    font-size: 0.93em;
+}
+
+/* key/value rows (languages, contact). */
+.kv {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.2rem 2ch;
+    margin: 0;
+}
+.kv dt { color: var(--dir); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.copy { margin: 2rem 0 0; color: var(--muted); font-size: 12px; }
+
+/* ----- legal footer (as on the main page) -------------------------------- */
+
+#legal-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.75rem env(safe-area-inset-bottom, 0px);
+    background: var(--bg);
+    border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+}
+#legal-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+#legal-footer a:hover,
+#legal-footer a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+#legal-footer a:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+
+@media (max-width: 480px) {
+    body { font-size: 13px; padding: 0.75rem 0.85rem calc(2rem + 44px + env(safe-area-inset-bottom, 0px)); }
+    h1 { font-size: 1.5rem; }
+}
+
+/* ----- desktop: window on a chart "desk" (>= 700px) ---------------------- */
+/* Same window chrome as the main terminal. The backdrop is a cheap CSS-only
+   version of the main page's aeronautical chart: just the lat/long
+   graticule in --desk-2 on --desk (decorative, behind the window). */
+
+@media (min-width: 700px) {
+    html {
+        background-color: var(--desk);
+        background-image:
+            linear-gradient(var(--desk-2) 1px, transparent 1px),
+            linear-gradient(90deg, var(--desk-2) 1px, transparent 1px);
+        background-size: 240px 240px;
+        background-attachment: fixed;
+    }
+    body {
+        background: transparent;
+        padding: 2.5rem 2rem calc(2.5rem + 44px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .win {
+        max-width: calc(80ch + 5rem);
+        padding: 0 2.5rem 1.75rem;
+        background: var(--bg);
+        border: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+        border-radius: 10px;
+        box-shadow:
+            0 1px 2px color-mix(in srgb, var(--desk) 60%, #000 40%),
+            0 18px 50px -12px color-mix(in srgb, var(--desk) 30%, #000 70%);
+    }
+
+    .titlebar {
+        display: flex;
+        align-items: center;
+        position: relative;
+        height: 2.25rem;
+        margin: 0 -2.5rem 1rem;
+        padding: 0 0.9rem;
+        /* Lighter tint than the main page's 88%, and the title in --fg:
+           --muted on a tinted bar drops below 4.5:1 in some themes. */
+        background: color-mix(in srgb, var(--bg) 95%, var(--fg));
+        border-bottom: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+        border-radius: 10px 10px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        user-select: none;
+    }
+    .titlebar .dots { display: flex; gap: 7px; }
+    .titlebar .dots i {
+        width: 11px; height: 11px; border-radius: 50%;
+        background: color-mix(in srgb, var(--muted) 45%, transparent);
+    }
+    .titlebar:hover .dots i:nth-child(1) { background: var(--error); }
+    .titlebar:hover .dots i:nth-child(2) { background: var(--dir); }
+    .titlebar:hover .dots i:nth-child(3) { background: var(--accent); }
+    .titlebar .title {
+        position: absolute; left: 0; right: 0;
+        text-align: center; pointer-events: none;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding: 0 5rem;
+        color: var(--fg);
+    }
+
+    /* Plain --bg (not tinted --desk as on the main page): --muted is only
+       guaranteed >= 4.5:1 against --bg. */
+    #legal-footer { background: var(--bg); }
+}
+
+/* ----- print (A4) -------------------------------------------------------- */
+/* Black on white whatever the theme; no window, backdrop, nav or footer. */
+
+@media print {
+    @page { size: A4; margin: 16mm 18mm; }
+
+    :root, :root[data-theme], :root:not([data-theme]) {
+        color-scheme: light;
+        --bg: #fff; --fg: #1a1a1a; --muted: #555; --echo: #000;
+        --accent: #1a1a1a; --dir: #1f4e8c;
+    }
+    html, body { background: #fff !important; }
+    body { padding: 0; font-size: 10pt; line-height: 1.5; }
+
+    .titlebar, .back, .shell, #legal-footer, .copy { display: none !important; }
+    .win {
+        max-width: none; padding: 0; border: 0; border-radius: 0;
+        box-shadow: none; background: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1 { font-size: 20pt; }
+    header { border-bottom-color: #999; }
+    section { margin-bottom: 1.2rem; }
+    h2 { break-after: avoid; }
+    .entries li, .kv { break-inside: avoid; }
+    .chips li { border-color: #999; }
+}

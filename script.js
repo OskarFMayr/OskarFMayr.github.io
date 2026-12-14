@@ -136,7 +136,7 @@
         ],
 
         // ASCII logo for the fastfetch banner (left column); omit to use the fallback.
-        logo: ["                    ▗██▖", "                   ▟███▌", "                 ▄█████▌", "  ▗▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜█", " ▟▘ o o o o OE-OFM ▄▄▀▘", " ▝▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▀▀", "     ▄▄█▄█▀▀██▄▄▖", "     ▀▀▀▀▀"],
+        logo: [" ▐█▖", " ▐██▙▖▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁", "━━▜█ OE-OFM o o o o ▐▇▆▄▂", "   ▔▔▔▔▔▔▂▃▅▇█▀▔▄▄▄▔▔▔▔▔"],
 
         // Rows for the fastfetch-style banner: [label, value].
         // Uptime and Theme are added dynamically by the banner.
@@ -543,6 +543,16 @@
         run: ({ args }) => commands.ls.run({ name: 'ls', args: ['-la'].concat(args), raw: '' }),
     };
 
+    // "Follow" a symlink: the fake FS has one (cv -> cv/), and it points to
+    // a real page outside the terminal. Print a line, then go there in the
+    // same tab. The address always comes from the link node in the fake
+    // filesystem (i.e. from CONFIG), never from what the visitor typed.
+    function openLink(name, node) {
+        printParts([[name, 'symlink'], [' -> ' + node.target, ''], ['  (symlink leaves the sandbox) — opening…', 'muted']]);
+        // Short pause so the line is visible before the page changes.
+        setTimeout(() => window.location.assign(node.target), 400);
+    }
+
     commands.cd = {
         desc: 'change directory',
         usage: 'cd [dir]',
@@ -550,6 +560,8 @@
             const target = args[0] || '~';
             const r = resolve(target);
             if (r.error) { print(`cd: ${target}: ${r.error}`); return; }
+            // `cd cv` follows the symlink out to the real CV page.
+            if (r.node.type === 'link') { openLink(r.parts[r.parts.length - 1], r.node); return; }
             if (r.node.type !== 'dir') { print(`cd: ${target}: Not a directory`); return; }
             cwd = r.parts;
             refreshPrompt();
@@ -727,7 +739,32 @@
             print(CONFIG.cvSummary);
             print('');
             printLink('full CV → ', CONFIG.cvUrl, CONFIG.cvUrl);
+            print('tip: `cd cv` or `./cv` opens it directly', 'muted');
         },
+    };
+
+    // `open <path>`: like the desktop "open" / xdg-open. Only symlinks lead
+    // anywhere (the CV page); everything else gets a terminal-style hint.
+    function openPath(cmdName, args) {
+        if (!args.length) { print(`${cmdName}: missing operand`); return; }
+        const target = args[0];
+        const r = resolve(target);
+        if (r.error) { print(`${cmdName}: ${target}: ${r.error}`); return; }
+        if (r.node.type === 'link') { openLink(r.parts[r.parts.length - 1], r.node); return; }
+        if (r.node.type === 'dir') { print(`${cmdName}: ${target}: Is a directory — try \`cd ${target}\``); return; }
+        print(`${cmdName}: ${target}: no app to open this here — try \`cat ${target}\``);
+    }
+
+    commands.open = {
+        desc: 'open a link (e.g. open cv)',
+        usage: 'open <path>',
+        run: ({ args }) => openPath('open', args),
+    };
+
+    commands['xdg-open'] = {
+        desc: "alias for 'open'",
+        usage: 'xdg-open <path>',
+        run: ({ args }) => openPath('xdg-open', args),
     };
 
     // ----- legal: Offenlegung + Datenschutz -------------------------------
@@ -976,7 +1013,7 @@
         const info = fetchInfoRows();
 
         // Two columns in one flex box: the logo is its own <pre> with
-        // line-height 1 so the half-block rows (▄ ▀ █) touch without gaps;
+        // line-height 1.56 (the font's block-glyph height) so the half-block rows (▄ ▀ █) touch without gaps;
         // the info rows keep the normal terminal line-height. When the box
         // is too narrow, flex-wrap drops the info below the logo (CSS).
         const box = document.createElement('div');
@@ -1012,6 +1049,18 @@
         if (!parsed.trimmed) return;
         const cmd = commands[parsed.name];
         if (!cmd) {
+            // A path typed as a command (./cv, ~/cv, /home/<user>/cv) is
+            // "run" like in bash: the cv symlink opens; nothing else is
+            // executable here.
+            const n = parsed.name;
+            if (n.startsWith('./') || n.startsWith('~/') || n.startsWith('/')) {
+                const r = resolve(n);
+                if (r.error) print(`bash: ${n}: ${r.error}`);
+                else if (r.node.type === 'link') openLink(r.parts[r.parts.length - 1], r.node);
+                else if (r.node.type === 'dir') print(`bash: ${n}: Is a directory`);
+                else print(`bash: ${n}: Permission denied`);
+                return;
+            }
             print(`${parsed.name}: command not found`);
             return;
         }

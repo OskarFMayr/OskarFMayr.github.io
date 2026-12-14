@@ -265,14 +265,18 @@ body {
     column-gap: 3ch;
     row-gap: 1lh;
 }
-/* Tight line-height so the half/quarter-block rows touch (1.55 left them
-   tall and gappy); 1.15 rather than 1 keeps the registration row legible. */
+/* The logo is drawn with block characters (█ ▀ ▄ ▁ ▔ ▂▃▅▇ …). In 0xProto
+   those glyphs are exactly as tall as the font's line box (ascent 1.13 +
+   descent 0.43 = 1.56em), so rows only stack seamlessly, and ▀/▄ are only
+   true halves, at line-height 1.56. A smaller value (it used to be 1.15)
+   makes the rows overlap and the shape smear. 1.56 is also ~ the body's
+   1.55, so the logo rows line up with the info rows next to it. */
 .ff-logo {
     flex: none;
     margin: 0;
-    padding-top: var(--ff-logo-offset, 0.6em);
+    padding-top: var(--ff-logo-offset, 0);
     font: inherit;
-    line-height: 1.15;
+    line-height: 1.56;
     white-space: pre;
     color: var(--accent);
 }
@@ -511,7 +515,8 @@ body.crt::after {
         height: 2.25rem;
         margin: 0 -1.5rem 0.9rem;
         padding: 0 0.9rem;
-        background: color-mix(in srgb, var(--bg) 88%, var(--fg));
+        /* 95% tint (was 88%): keeps the title text >= 4.5:1 in every theme. */
+        background: color-mix(in srgb, var(--bg) 95%, var(--fg));
         border-bottom: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
         border-radius: 10px 10px 0 0;
         color: var(--muted);
@@ -532,11 +537,13 @@ body.crt::after {
         text-align: center; pointer-events: none;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         padding: 0 5rem;
+        /* --fg, not --muted, and no dimming: --muted on the tinted bar fell
+           below the 4.5:1 contrast rule in some themes. */
+        color: var(--fg);
     }
-    body:not(:focus-within) #titlebar .title { opacity: 0.6; }
 
-    /* Footer sits on the desk like a taskbar. */
-    #legal-footer { background: color-mix(in srgb, var(--desk) 92%, var(--fg)); }
+    /* The footer keeps the plain --bg background (see #legal-footer above):
+       --muted link text is only guaranteed >= 4.5:1 against --bg. */
 
     /* Backdrop layer: fixed, behind everything, never clickable. */
     #desk {
