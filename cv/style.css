@@ -322,6 +322,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .entries strong { color: var(--echo); font-weight: 600; }
 .entries .date  { color: var(--dir); white-space: nowrap; }
 .entries .org   { margin: 0.1rem 0 0; color: var(--muted); }
+/* One-line detail under an entry (subjects, tasks). */
+.entries .desc  { margin: 0.15rem 0 0; }
 
 /* Skill tags: subtle outlined chips on the page background. */
 .chips {

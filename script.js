@@ -67,6 +67,7 @@
         // Printed by `cv`, followed by a link to cvUrl.
         cvSummary: [
             'Now      : Studying Luftfahrt/Aviation (BSc), 1st semester (in progress) — FH Joanneum, Graz',
+            '2026     : EMT (Rettungssanitäter), seasonal full-time — Austrian Red Cross',
             '2025–26  : EMT (Rettungssanitäter), civilian service — Austrian Red Cross',
             '2023–24  : Maintenance intern (2 summers) — cable car company',
             '2019–25  : HTL, Mechatronics with Matura',
